@@ -1,0 +1,11 @@
+project: savantenvs/cutter
+target: fuzz_loadfile
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_loadfile/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_loadfile
+    libfuzzer: true
+    timeout: 30
+    # The ELF seeds are ~12.7 KB; Mayhem's default 8192-byte cap would truncate them before rizin parses them.
+    max_length: 65536

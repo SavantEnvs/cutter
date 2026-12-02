@@ -1,0 +1,9 @@
+project: savantenvs/cutter
+target: fuzz_highlighter
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_highlighter/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_highlighter
+    libfuzzer: true
+    timeout: 10
